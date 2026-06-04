@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KHAKI VISUAL — 견적서</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Pretendard:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --khaki:    #576A5B;
+    --khaki-lt: #8FA994;
+    --khaki-dk: #3A4A3D;
+    --bg:       #F7F6F3;
+    --surface:  #FFFFFF;
+    --border:   #E0DDD6;
+    --text:     #1A1A1A;
+    --muted:    #888880;
+    --danger:   #C0392B;
+  }
+
+  body {
+    font-family: 'Pretendard', -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* 헤더 */
+  header {
+    background: var(--khaki);
+    padding: 20px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  header h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px;
+    color: #fff;
+    letter-spacing: 0.02em;
+  }
+  header span {
+    font-size: 12px;
+    color: rgba(255,255,255,0.6);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* 레이아웃 */
+  .container { max-width: 860px; margin: 0 auto; padding: 40px 24px 80px; }
+
+  /* 섹션 카드 */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 28px;
+    margin-bottom: 20px;
+  }
+  .card-title {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--khaki);
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  /* 폼 */
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+  .form-row.triple { grid-template-columns: 1fr 1fr 1fr; }
+  .form-row.full { grid-template-columns: 1fr; }
+  .form-group label {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .form-group input, .form-group select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-family: 'Pretendard', sans-serif;
+    font-size: 14px;
+    color: var(--text);
+    background: var(--bg);
+    transition: border-color 0.15s;
+    outline: none;
+  }
+  .form-group input:focus, .form-group select:focus {
+    border-color: var(--khaki);
+    background: #fff;
+  }
+
+  /* 항목 그룹 */
+  .group-block {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin-bottom: 14px;
+    overflow: hidden;
+  }
+  .group-header {
+    background: var(--bg);
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .group-header input {
+    flex: 1;
+    border: none;
+    background: transparent;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--khaki-dk);
+    outline: none;
+    font-family: 'Pretendard', sans-serif;
+  }
+  .group-header input::placeholder { color: var(--muted); font-weight: 400; }
+  .btn-icon {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--muted);
+    font-size: 18px;
+    line-height: 1;
+    padding: 2px 6px;
+    border-radius: 4px;
+    transition: background 0.1s, color 0.1s;
+  }
+  .btn-icon:hover { background: var(--border); color: var(--danger); }
+
+  /* 행 헤더 */
+  .row-labels {
+    display: grid;
+    grid-template-columns: 2fr 3fr 1fr 1fr 1fr 2fr 32px;
+    gap: 8px;
+    padding: 8px 16px 4px;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  /* 항목 행 */
+  .item-row {
+    display: grid;
+    grid-template-columns: 2fr 3fr 1fr 1fr 1fr 2fr 32px;
+    gap: 8px;
+    padding: 8px 16px;
+    align-items: center;
+    border-top: 1px solid var(--border);
+  }
+  .item-row input {
+    width: 100%;
+    padding: 7px 10px;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    font-family: 'Pretendard', sans-serif;
+    font-size: 13px;
+    background: #fff;
+    outline: none;
+    transition: border-color 0.15s;
+  }
+  .item-row input:focus { border-color: var(--khaki); }
+  .item-row input[type="number"] { text-align: right; }
+
+  .group-footer {
+    padding: 10px 16px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #FAFAF8;
+  }
+  .btn-add-row {
+    background: none;
+    border: none;
+    font-family: 'Pretendard', sans-serif;
+    font-size: 12px;
+    color: var(--khaki);
+    cursor: pointer;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .btn-add-row:hover { color: var(--khaki-dk); }
+  .subtotal-display {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--khaki-dk);
+  }
+
+  /* 그룹 추가 버튼 */
+  .btn-add-group {
+    width: 100%;
+    padding: 14px;
+    border: 2px dashed var(--border);
+    border-radius: 8px;
+    background: none;
+    font-family: 'Pretendard', sans-serif;
+    font-size: 13px;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.15s;
+    font-weight: 500;
+  }
+  .btn-add-group:hover {
+    border-color: var(--khaki-lt);
+    color: var(--khaki);
+    background: rgba(87,106,91,0.04);
+  }
+
+  /* 총계 표시 */
+  .total-bar {
+    background: var(--khaki);
+    border-radius: 10px;
+    padding: 20px 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    color: #fff;
+  }
+  .total-bar .label { font-size: 12px; letter-spacing: 0.1em; opacity: 0.7; text-transform: uppercase; }
+  .total-bar .amount { font-family: 'DM Serif Display', serif; font-size: 28px; }
+  .total-bar .vat-info { font-size: 11px; opacity: 0.6; margin-top: 2px; }
+
+  /* 옵션 */
+  .options-row {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .toggle-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text);
+    user-select: none;
+  }
+  .toggle-label input[type="checkbox"] {
+    width: 16px; height: 16px;
+    accent-color: var(--khaki);
+    cursor: pointer;
+  }
+
+  /* 다운로드 버튼 */
+  .btn-group { display: flex; gap: 12px; }
+  .btn {
+    flex: 1;
+    padding: 14px 20px;
+    border: none;
+    border-radius: 8px;
+    font-family: 'Pretendard', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+    letter-spacing: 0.02em;
+  }
+  .btn-primary {
+    background: var(--khaki);
+    color: #fff;
+  }
+  .btn-primary:hover { background: var(--khaki-dk); }
+  .btn-secondary {
+    background: var(--surface);
+    color: var(--khaki);
+    border: 1.5px solid var(--khaki);
+  }
+  .btn-secondary:hover { background: rgba(87,106,91,0.06); }
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+  /* 로딩 */
+  .loading { display: none; text-align: center; padding: 12px; color: var(--muted); font-size: 13px; }
+  .loading.show { display: block; }
+
+  /* 버전 표시 */
+  .version-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .version-row label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .version-row input {
+    width: 60px;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-family: 'Pretendard', sans-serif;
+    font-size: 14px;
+    color: var(--text);
+    background: var(--bg);
+    outline: none;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Khaki Visual</h1>
+  <span>견적서 자동화</span>
+</header>
+
+<div class="container">
+
+  <!-- 기본 정보 -->
+  <div class="card">
+    <div class="card-title">기본 정보</div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>수신 (클라이언트)</label>
+        <input type="text" id="recipient" placeholder="바이오던스">
+      </div>
+      <div class="form-group">
+        <label>담당자</label>
+        <input type="text" id="recipient_contact" placeholder="조재범 PD">
+      </div>
+    </div>
+    <div class="form-row full">
+      <div class="form-group">
+        <label>제목</label>
+        <input type="text" id="title" placeholder="바이오던스 제품촬영 4종의 건">
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>시간/매체</label>
+        <input type="text" id="media" placeholder="-">
+      </div>
+      <div class="version-row">
+        <label>버전</label>
+        <input type="number" id="version" value="1" min="1">
+      </div>
+    </div>
+  </div>
+
+  <!-- 항목 -->
+  <div class="card">
+    <div class="card-title">견적 항목</div>
+    <div id="groups-container"></div>
+    <button class="btn-add-group" onclick="addGroup()">+ 구분 추가</button>
+  </div>
+
+  <!-- 총계 -->
+  <div class="total-bar">
+    <div>
+      <div class="label">총 견적금액</div>
+      <div class="amount" id="total-display">₩0</div>
+      <div class="vat-info" id="vat-display">VAT 포함</div>
+    </div>
+    <div style="text-align:right">
+      <div class="label" style="margin-bottom:4px">합계 / VAT</div>
+      <div style="font-size:14px" id="subtotal-vat-display">₩0 / ₩0</div>
+    </div>
+  </div>
+
+  <!-- 옵션 & 다운로드 -->
+  <div class="card">
+    <div class="card-title">다운로드</div>
+    <div class="options-row" style="margin-bottom:20px">
+      <label class="toggle-label">
+        <input type="checkbox" id="stamp-toggle" checked>
+        날인 포함
+      </label>
+    </div>
+    <div class="btn-group">
+      <button class="btn btn-secondary" onclick="download('xlsx')">📊 Excel 다운로드</button>
+      <button class="btn btn-primary"   onclick="download('pdf')">📄 PDF 다운로드</button>
+    </div>
+    <div class="loading" id="loading">⏳ 파일 생성 중...</div>
+  </div>
+
+</div>
+
+<script>
+let groupCount = 0;
+
+function addGroup(categoryName='') {
+  groupCount++;
+  const gid = groupCount;
+  const container = document.getElementById('groups-container');
+
+  const block = document.createElement('div');
+  block.className = 'group-block';
+  block.id = `group-${gid}`;
+  block.innerHTML = `
+    <div class="group-header">
+      <input type="text" placeholder="구분명 (예: 제작 기술)" value="${categoryName}"
+             oninput="updateTotals()" class="group-category">
+      <button class="btn-icon" onclick="removeGroup(${gid})" title="삭제">×</button>
+    </div>
+    <div class="row-labels">
+      <span>항목</span><span>내역</span><span>단가</span><span>수량</span><span>지수</span><span>비고</span><span></span>
+    </div>
+    <div class="rows-container" id="rows-${gid}"></div>
+    <div class="group-footer">
+      <button class="btn-add-row" onclick="addRow(${gid})">＋ 행 추가</button>
+      <div class="subtotal-display" id="subtotal-${gid}">소계 ₩0</div>
+    </div>
+  `;
+  container.appendChild(block);
+  addRow(gid);
+}
+
+function addRow(gid) {
+  const container = document.getElementById(`rows-${gid}`);
+  const row = document.createElement('div');
+  row.className = 'item-row';
+  row.innerHTML = `
+    <input type="text"   placeholder="항목명"  oninput="updateTotals()">
+    <input type="text"   placeholder="내역"    oninput="updateTotals()">
+    <input type="number" placeholder="단가"    oninput="updateTotals()" min="0">
+    <input type="number" placeholder="수량" value="1" oninput="updateTotals()" min="0">
+    <input type="number" placeholder="지수" value="1" oninput="updateTotals()" min="0">
+    <input type="text"   placeholder="비고"    oninput="updateTotals()">
+    <button class="btn-icon" onclick="removeRow(this)" title="삭제">×</button>
+  `;
+  container.appendChild(row);
+  updateTotals();
+}
+
+function removeRow(btn) {
+  btn.closest('.item-row').remove();
+  updateTotals();
+}
+
+function removeGroup(gid) {
+  document.getElementById(`group-${gid}`).remove();
+  updateTotals();
+}
+
+function fmt(n) {
+  return '₩' + Math.round(n).toLocaleString('ko-KR');
+}
+
+function updateTotals() {
+  let grandTotal = 0;
+  document.querySelectorAll('.group-block').forEach(block => {
+    const gid = block.id.split('-')[1];
+    let sub = 0;
+    block.querySelectorAll('.item-row').forEach(row => {
+      const inputs = row.querySelectorAll('input');
+      const up  = parseFloat(inputs[2].value) || 0;
+      const qty = parseFloat(inputs[3].value) || 0;
+      const idx = parseFloat(inputs[4].value) || 0;
+      sub += up * qty * idx;
+    });
+    const el = document.getElementById(`subtotal-${gid}`);
+    if (el) el.textContent = `소계 ${fmt(sub)}`;
+    grandTotal += sub;
+  });
+
+  const vat   = Math.round(grandTotal * 0.1);
+  const total = grandTotal + vat;
+  document.getElementById('total-display').textContent     = fmt(total);
+  document.getElementById('subtotal-vat-display').textContent = `${fmt(grandTotal)} / ${fmt(vat)}`;
+  document.getElementById('vat-display').textContent       = `부가세 ${fmt(vat)} 포함`;
+}
+
+function buildPayload(format) {
+  const groups = [];
+  document.querySelectorAll('.group-block').forEach(block => {
+    const category = block.querySelector('.group-category').value.trim();
+    const rows = [];
+    block.querySelectorAll('.item-row').forEach(row => {
+      const inputs = row.querySelectorAll('input');
+      rows.push({
+        item:       inputs[0].value.trim(),
+        detail:     inputs[1].value.trim(),
+        unit_price: parseFloat(inputs[2].value) || 0,
+        qty:        parseFloat(inputs[3].value) || 1,
+        index:      parseFloat(inputs[4].value) || 1,
+        note:       inputs[5].value.trim(),
+      });
+    });
+    if (rows.length) groups.push({ category, rows });
+  });
+
+  return {
+    title:             document.getElementById('title').value.trim(),
+    recipient:         document.getElementById('recipient').value.trim(),
+    recipient_contact: document.getElementById('recipient_contact').value.trim(),
+    media:             document.getElementById('media').value.trim() || '-',
+    version:           document.getElementById('version').value || '1',
+    stamp:             document.getElementById('stamp-toggle').checked,
+    items:             groups,
+    format,
+  };
+}
+
+async function download(format) {
+  const payload = buildPayload(format);
+  if (!payload.recipient || !payload.title) {
+    alert('수신과 제목을 입력해주세요.');
+    return;
+  }
+  if (!payload.items.length) {
+    alert('항목을 하나 이상 추가해주세요.');
+    return;
+  }
+
+  const loading = document.getElementById('loading');
+  loading.classList.add('show');
+  document.querySelectorAll('.btn').forEach(b => b.disabled = true);
+
+  try {
+    const res = await fetch('/generate', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+    if (!res.ok) throw new Error('서버 오류');
+
+    const blob = await res.blob();
+    const url  = URL.createObjectURL(blob);
+    const a    = document.createElement('a');
+    const ext  = format === 'pdf' ? 'pdf' : 'xlsx';
+    const client = payload.recipient.replace(/\s/g,'');
+    const today  = new Date().toISOString().slice(2,10).replace(/-/g,'');
+    const ver    = String(payload.version).padStart(1,'0');
+    a.href = url;
+    a.download = `_카키__${client}_EST_${today}_V${ver}.${ext}`;
+    a.click();
+    URL.revokeObjectURL(url);
+  } catch(e) {
+    alert('파일 생성 실패: ' + e.message);
+  } finally {
+    loading.classList.remove('show');
+    document.querySelectorAll('.btn').forEach(b => b.disabled = false);
+  }
+}
+
+// 초기 그룹 하나 추가
+addGroup();
+</script>
+</body>
+</html>
