@@ -243,7 +243,7 @@ def call_claude_api(prompt):
             "anthropic-version": "2023-06-01"
         },
         json={
-            "model": "claude-sonnet-4-20250514",
+            "model": "claude-haiku-4-5-20251001",
             "max_tokens": 1000,
             "system": system_prompt,
             "messages": [{"role": "user", "content": prompt}]
