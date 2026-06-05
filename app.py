@@ -55,10 +55,15 @@ def single(ws, r, col, value="", sz=9, bold=False, fg=BLACK, bg=WHITE, ha="cente
     apply_cell(ws.cell(row=r, column=col), value, sz, bold, fg, bg, ha, va)
 
 def calc_totals(items):
-    s = sum((it.get("unit_price",0) or 0)
-            * (it.get("qty",1) if isinstance(it.get("qty",1),(int,float)) else 0)
-            * (it.get("index",1) if isinstance(it.get("index",1),(int,float)) else 0)
-            for it in items if not it.get("is_subtotal"))
+    s = 0
+    for it in items:
+        if not it.get("is_subtotal"):
+            up  = int(it.get("unit_price",0) or 0)
+            qty = it.get("qty",1)
+            idx = it.get("index",1)
+            q   = qty if isinstance(qty,(int,float)) else 0
+            i   = idx if isinstance(idx,(int,float)) else 0
+            s  += int(up * q * i)
     vat = round(s * 0.1); return s, vat, s+vat
 
 def group_categories(items):
@@ -130,7 +135,7 @@ def build_xlsx(est, stamp=True):
             label=it.get("subtotal_label",f"소계 {sub_num}")
             amt=it.get("subtotal_amount",0)
             merge(ws,r,1,r,6,label,bold=True,bg=MID)
-            single(ws,r,7,f"₩{amt:,}" if amt else "",bold=True,bg=MID,ha="right")
+            single(ws,r,7,f"₩{int(amt):,}" if amt else "",bold=True,bg=MID,ha="right")
             merge(ws,r,8,r,9,"",bg=MID)
         else:
             up=it.get("unit_price",0) or 0
@@ -152,7 +157,7 @@ def build_xlsx(est, stamp=True):
             single(ws,r,4,f"{up:,}" if up else "-",ha="right",bg=WHITE)
             single(ws,r,5,str(qty) if qty not in (0,"-",None) else "-",bg=WHITE)
             single(ws,r,6,str(idx) if idx not in (0,"-",None) else "-",bg=WHITE)
-            single(ws,r,7,f"{amt:,}" if amt else "",ha="right",bg=WHITE)
+            single(ws,r,7,f"{int(amt):,}" if amt else "",ha="right",bg=WHITE)
             merge(ws,r,8,r,9,it.get("note",""),ha="left",bg=WHITE)
         r+=1
     for label,mid_txt,amt_s,bg in [
