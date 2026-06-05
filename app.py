@@ -9,7 +9,7 @@ from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
 from openpyxl.utils import get_column_letter
 from openpyxl.drawing.image import Image as XLImage
 from openpyxl.drawing.spreadsheet_drawing import TwoCellAnchor, AnchorMarker
-import urllib.request
+import requests
 
 app = Flask(__name__)
 
@@ -230,31 +230,29 @@ def call_claude_api(prompt):
 
 규칙:
 - 총 견적금액이 주어지면 항목들의 합이 그 금액(VAT 제외)이 되도록 맞추세요
-- 단가×수량×지수 = 금액
+- 단가x수량x지수 = 금액
 - 촬영 관련 항목은 제작 기술, 기자재, 촬영 경비, 편집, 후반작업 등으로 구분하세요
 - 금액이 명시된 항목은 unit_price에 넣고 qty=1, index=1로 설정
 - 모든 숫자는 정수로"""
 
-    body = json.dumps({
-        "model": "claude-sonnet-4-20250514",
-        "max_tokens": 1000,
-        "system": system_prompt,
-        "messages": [{"role": "user", "content": prompt}]
-    }).encode("utf-8")
-
-    req = urllib.request.Request(
+    resp = requests.post(
         "https://api.anthropic.com/v1/messages",
-        data=body,
         headers={
             "Content-Type": "application/json",
             "x-api-key": api_key,
             "anthropic-version": "2023-06-01"
-        }
+        },
+        json={
+            "model": "claude-sonnet-4-20250514",
+            "max_tokens": 1000,
+            "system": system_prompt,
+            "messages": [{"role": "user", "content": prompt}]
+        },
+        timeout=30
     )
-    with urllib.request.urlopen(req, timeout=30) as resp:
-        result = json.loads(resp.read())
+    resp.raise_for_status()
+    result = resp.json()
     text = result["content"][0]["text"].strip()
-    # JSON만 추출
     if "```" in text:
         text = text.split("```")[1]
         if text.startswith("json"): text = text[4:]
